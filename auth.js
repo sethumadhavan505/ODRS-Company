@@ -1,6 +1,7 @@
 (() => {
-  const client = window.odrsSupabase;
   const message = document.getElementById("authMessage");
+  const loginForm = document.getElementById("loginForm");
+  const signupForm = document.getElementById("signupForm");
 
   function showMessage(text, isError = false) {
     if (!message) return;
@@ -9,135 +10,130 @@
     message.hidden = false;
   }
 
-  const loginForm = document.getElementById("loginForm");
-  const signupForm = document.getElementById("signupForm");
+  function setButtonBusy(button, busy) {
+    if (button) button.disabled = busy;
+  }
 
-  // Google OAuth is shared by the Login and Sign Up screens.
-  window.odrsGoogleSignIn = async (button) => {
-    if (!client) {
-      showMessage("Authentication is not configured. Please try again later.", true);
-      return;
+  async function getAuth() {
+    try {
+      return await window.odrsFirebaseReady;
+    } catch (error) {
+      showMessage(error.message || "Authentication is not configured. Please try again later.", true);
+      throw error;
     }
+  }
 
-    if (button) button.disabled = true;
+  window.odrsGoogleSignIn = async (button) => {
+    setButtonBusy(button, true);
     showMessage("Connecting to Google...");
 
     try {
-      const { error } = await client.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: window.location.origin + "/home",
-          queryParams: {
-            access_type: "offline",
-            prompt: "select_account"
-          }
-        }
-      });
-
-      if (error) {
-        showMessage(error.message, true);
-        if (button) button.disabled = false;
-      }
+      const auth = await getAuth();
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      await auth.signInWithPopup(provider);
+      window.location.replace("/home");
     } catch (error) {
-      showMessage(error.message || "Unable to start Google sign-in. Please try again.", true);
-      if (button) button.disabled = false;
+      if (error.code !== "auth/popup-closed-by-user" &&
+          error.code !== "auth/cancelled-popup-request") {
+        showMessage(error.message || "Unable to sign in with Google. Please try again.", true);
+      }
+      setButtonBusy(button, false);
     }
   };
 
   loginForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = loginForm.querySelector("button[type='submit']");
-    button.disabled = true;
-    button.textContent = "Signing in...";
+    setButtonBusy(button, true);
     showMessage("Checking your account...");
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    try {
+      const auth = await getAuth();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const credential = await auth.signInWithEmailAndPassword(email, password);
+      const user = credential.user;
 
-    if (error) {
-      showMessage(error.message, true);
-      button.disabled = false;
-      button.textContent = "Login";
-      return;
+      if (!user.emailVerified) {
+        await auth.signOut();
+        showMessage("Please verify your email before logging in. Check your inbox for the verification link.", true);
+        setButtonBusy(button, false);
+        return;
+      }
+
+      window.location.replace("/home");
+    } catch (error) {
+      showMessage(error.message || "Unable to log in. Please try again.", true);
+      setButtonBusy(button, false);
     }
-
-    if (data.session) window.location.replace("/home");
   });
 
   signupForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = signupForm.querySelector("button[type='submit']");
-    button.disabled = true;
-    button.textContent = "Creating account...";
+    setButtonBusy(button, true);
     showMessage("Creating your account...");
 
-    const username = document.getElementById("signupUsername").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
+    try {
+      const auth = await getAuth();
+      const username = document.getElementById("signupUsername").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value;
 
-    if (password.length < 6) {
-      showMessage("Use a password with at least 6 characters.", true);
-      button.disabled = false;
-      button.textContent = "Create Account";
-      return;
-    }
-
-    const { data, error } = await client.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { username },
-        emailRedirectTo: window.location.origin + "/home"
+      if (password.length < 6) {
+        showMessage("Use a password with at least 6 characters.", true);
+        setButtonBusy(button, false);
+        return;
       }
-    });
 
-    if (error) {
-      showMessage(error.message, true);
-      button.disabled = false;
-      button.textContent = "Create Account";
-      return;
+      const credential = await auth.createUserWithEmailAndPassword(email, password);
+      await credential.user.updateProfile({ displayName: username });
+      await credential.user.sendEmailVerification();
+      await auth.signOut();
+
+      showMessage("Account created! Check your email and verify your address before logging in.");
+      signupForm.reset();
+      setButtonBusy(button, false);
+    } catch (error) {
+      showMessage(error.message || "Unable to create your account. Please try again.", true);
+      setButtonBusy(button, false);
     }
-
-    if (data.session) {
-      window.location.replace("/home");
-      return;
-    }
-
-    showMessage("Account created. Check your email to confirm your account, then log in.");
-    button.disabled = false;
-    button.textContent = "Create Account";
   });
 
   // Populate the signed-in user's profile on the protected home page.
   if (!loginForm && !signupForm) {
-    client.auth.getUser().then(({ data, error }) => {
-      if (error || !data.user) {
-        window.location.replace("/login");
-        return;
-      }
-      const user = data.user;
-      const username = user.user_metadata?.username || user.email?.split("@")[0] || "ODRS User";
-      const email = user.email || "";
-      ["userName", "sidebarUserName"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = username;
+    getAuth().then((auth) => {
+      auth.onAuthStateChanged((user) => {
+        if (!user || (!user.emailVerified && user.providerData.every((provider) => provider.providerId !== "google.com"))) {
+          window.location.replace("/login");
+          return;
+        }
+
+        const username = user.displayName || user.email?.split("@")[0] || "ODRS User";
+        const email = user.email || "";
+        ["userName", "sidebarUserName"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = username;
+        });
+        ["userEmail", "sidebarUserEmail"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = email;
+        });
       });
-      ["userEmail", "sidebarUserEmail"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = email;
-      });
-    });
+    }).catch(() => window.location.replace("/login"));
   }
 
   window.odrsLogout = async (event) => {
     if (event) event.preventDefault();
-    const { error } = await client.auth.signOut();
-    if (error) {
+
+    try {
+      const auth = await getAuth();
+      await auth.signOut();
+      window.location.replace("/");
+    } catch (_) {
       alert("Unable to sign out. Please try again.");
-      return false;
     }
-    window.location.replace("/");
     return false;
   };
 })();
