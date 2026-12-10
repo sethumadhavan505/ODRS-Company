@@ -1636,3 +1636,57 @@ body {
   .auth-mode-tab { min-height: 50px; font-size: 15px; }
   .auth-mode-tab i { font-size: 17px; }
 }
+
+/* Compact auth tabs and keep Login / Sign Up card dimensions identical */
+.odrs-auth-card-inner {
+  height: 650px;
+  min-height: 650px;
+}
+.odrs-auth-card .credentials-panel {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  justify-content: flex-start;
+}
+.auth-mode-switch {
+  min-height: 54px;
+  height: 54px;
+  margin-bottom: 22px;
+  padding: 3px;
+  border-radius: 18px;
+}
+.auth-mode-switch::before {
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  border-radius: 15px;
+  width: calc(50% - 3px);
+}
+.auth-mode-tab {
+  min-height: 46px;
+  height: 46px;
+  padding: 7px 10px;
+  gap: 8px;
+  font-size: 15px;
+  border-radius: 14px;
+}
+.auth-mode-tab i {
+  font-size: 17px;
+}
+@media (max-width: 520px) {
+  .odrs-auth-card-inner {
+    height: 650px;
+    min-height: 650px;
+  }
+  .auth-mode-switch {
+    min-height: 50px;
+    height: 50px;
+    margin-bottom: 20px;
+  }
+  .auth-mode-tab {
+    min-height: 42px;
+    height: 42px;
+    font-size: 14px;
+  }
+  .auth-mode-tab i { font-size: 16px; }
+}
