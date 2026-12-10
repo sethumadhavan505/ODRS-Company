@@ -105,7 +105,7 @@
       alert("Unable to sign out. Please try again.");
       return false;
     }
-    window.location.replace("/login");
+    window.location.replace("/");
     return false;
   };
 })();
