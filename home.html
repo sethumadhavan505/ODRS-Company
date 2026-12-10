@@ -18,9 +18,13 @@
       window.location.replace("/login");
       return;
     }
-    document.addEventListener("DOMContentLoaded", () => {
+    if (document.body) {
       document.body.style.visibility = "visible";
-    }, { once: true });
+    } else {
+      document.addEventListener("DOMContentLoaded", () => {
+        document.body.style.visibility = "visible";
+      }, { once: true });
+    }
   } catch (_) {
     window.location.replace("/login");
   }
