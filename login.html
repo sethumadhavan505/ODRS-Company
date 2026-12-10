@@ -30,6 +30,16 @@
 
     <section class="odrs-auth-card">
       <div class="odrs-auth-card-inner" id="authCardInner">
+        <div class="auth-mode-switch" role="tablist" aria-label="Choose login or sign up">
+          <button class="auth-mode-tab active" id="loginModeTab" type="button" role="tab" aria-selected="true">
+            <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
+            <span>Login</span>
+          </button>
+          <button class="auth-mode-tab" id="signupModeTab" type="button" role="tab" aria-selected="false">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+            <span>Sign Up</span>
+          </button>
+        </div>
         <section class="credentials-panel signin">
           <h2 class="auth-title">Welcome back</h2>
           <p class="auth-subtitle">Login to continue to your ODRS account.</p>
@@ -118,16 +128,30 @@
     }
 
     const card = document.getElementById("authCardInner");
+    const loginTab = document.getElementById("loginModeTab");
+    const signupTab = document.getElementById("signupModeTab");
+
+    function setAuthMode(mode) {
+      const isSignup = mode === "signup";
+      card.classList.toggle("signup-mode", isSignup);
+      loginTab.classList.toggle("active", !isSignup);
+      signupTab.classList.toggle("active", isSignup);
+      loginTab.setAttribute("aria-selected", String(!isSignup));
+      signupTab.setAttribute("aria-selected", String(isSignup));
+    }
+
+    loginTab.addEventListener("click", () => setAuthMode("login"));
+    signupTab.addEventListener("click", () => setAuthMode("signup"));
     document.querySelector(".register-trigger")?.addEventListener("click", (event) => {
       event.preventDefault();
-      card.classList.add("signup-mode");
+      setAuthMode("signup");
     });
     document.querySelector(".login-trigger")?.addEventListener("click", (event) => {
       event.preventDefault();
-      card.classList.remove("signup-mode");
+      setAuthMode("login");
     });
     if (new URLSearchParams(location.search).get("mode") === "signup") {
-      card.classList.add("signup-mode");
+      setAuthMode("signup");
     }
   </script>
 </body>
