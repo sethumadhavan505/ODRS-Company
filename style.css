@@ -1741,39 +1741,18 @@ body {
   }
 }
 
-/* Compact only the Sign Up form so its content fits the same card footprint as Login */
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup .auth-title {
-  margin: 0 0 6px;
-  line-height: 1.12;
-  font-size: clamp(27px, 2vw, 32px);
+
+
+/* Let the Sign Up card end directly after its final Login link.
+   Keep the Login card's original fixed height and layout unchanged. */
+.odrs-auth-card-inner.signup-mode {
+  height: auto;
+  min-height: 0;
 }
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup .auth-subtitle {
-  margin: 6px 0 12px;
-  line-height: 1.35;
-}
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup .auth-field-label {
-  display: block;
-  margin: 8px 0 4px;
-  line-height: 1.2;
-}
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup .auth-input-wrap {
-  min-height: 44px;
-  height: 44px;
-}
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup .auth-input-wrap input {
-  height: 42px;
-}
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup form > div[style*="height:22px"] {
-  height: 10px !important;
-}
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup .auth-primary-button,
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup .auth-google-button {
-  min-height: 46px;
-  height: 46px;
-}
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup .auth-or {
-  margin: 11px 0 9px;
-}
-.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup .auth-switch-copy {
-  margin-top: 11px;
+.odrs-auth-card .odrs-auth-card-inner.signup-mode > .credentials-panel.signup {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
 }
