@@ -7,6 +7,25 @@
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>body{visibility:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+(async function protectODRSHome() {
+  try {
+    const { data, error } = await window.odrsSupabase.auth.getSession();
+    if (error || !data.session) {
+      window.location.replace("/login");
+      return;
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.style.visibility = "visible";
+    }, { once: true });
+  } catch (_) {
+    window.location.replace("/login");
+  }
+})();
+</script>
 </head>
 
 <body>
@@ -74,7 +93,7 @@
             <div class="dropdown" id="profileDropdown">
                 <p>UserName: <span id="userName">Guest</span></p>
                 <p>Email: <span id="userEmail">Public visitor</span></p>
-                <a href="https://odrs-company-io.vercel.app/" onclick="return goToLandingPage(event)">Sign Out</a>
+                <a href="/login" onclick="return odrsLogout(event)">Sign Out</a>
             </div>
         </div>
 
@@ -139,7 +158,7 @@
             </div>
 
             
-        <a href="https://odrs-company-io.vercel.app/" class="logout-btn" onclick="return goToLandingPage(event)">
+        <a href="/login" class="logout-btn" onclick="return odrsLogout(event)">
             <i class="fa-solid fa-right-from-bracket"></i>
             Logout
         </a>
@@ -373,26 +392,7 @@
     </div>
 </div>
 
-<script>
-/* Public account display. Both exit actions return to the landing page. */
-const visitorName = localStorage.getItem("username") || "Guest";
-const visitorEmail = localStorage.getItem("email") || "Public visitor";
-document.getElementById("userName").textContent = visitorName;
-document.getElementById("userEmail").textContent = visitorEmail;
-document.getElementById("sidebarUserName").textContent = visitorName;
-document.getElementById("sidebarUserEmail").textContent = visitorEmail;
-
-function goToLandingPage(event) {
-    if (event) event.preventDefault();
-
-    // Clear the saved visitor/account identity, but keep the theme preference.
-    localStorage.removeItem("username");
-    localStorage.removeItem("email");
-
-    window.location.replace("https://odrs-company-io.vercel.app/");
-    return false;
-}
-</script>
+<script src="auth.js"></script>
 
 <script>
 const profileMenu = document.getElementById("profileMenu");
