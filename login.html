@@ -3,106 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061629">
   <title>Login / Sign Up | ODRS TEAM</title>
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    .auth-wrapper { flex-shrink: 0; }
-    .auth-message { min-height: 22px; margin-top: 14px; font-size: 12px; text-align: center; line-height: 1.5; }
-    .auth-back { margin-top: 18px; text-align: center; font-size: 13px; }
-    .auth-back a { color: #00d4ff; text-decoration: none; }
-    .auth-back a:hover { text-decoration: underline; }
-    .field-wrapper input { color: #fff; }
-    .submit-button:disabled { opacity: .65; cursor: wait; }
-    @media (max-width: 768px) {
-      .auth-wrapper { max-width: 480px; width: 100%; }
-      .auth-wrapper .welcome-section { display: none; }
-    }
-  </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
 </head>
 <body>
-  <div class="auth-wrapper" id="authWrapper">
-    <div class="background-shape"></div>
-    <div class="secondary-shape"></div>
-
-    <section class="credentials-panel signin">
-      <h2 class="slide-element">Login</h2>
-      <form id="loginForm">
-        <div class="field-wrapper slide-element">
-          <input id="loginEmail" type="email" required autocomplete="email">
-          <label for="loginEmail">Email address</label>
-          <i class="fa-solid fa-envelope"></i>
+  <main class="odrs-auth-shell">
+    <section class="odrs-brand-panel">
+      <div class="odrs-auth-brand">
+        <img src="logo.png" alt="ODRS TEAM logo" onerror="this.style.display='none'">
+      </div>
+      <div class="odrs-brand-copy">
+        <p class="odrs-eyebrow">WELCOME TO ODRS TEAM</p>
+        <h1>Your journey to smarter digital services starts here.</h1>
+        <div class="odrs-feature-pills">
+          <span><i class="fa-solid fa-shield-halved"></i> Secure access</span>
+          <span><i class="fa-solid fa-bolt"></i> Quick support</span>
+          <span><i class="fa-solid fa-users"></i> Student focused</span>
         </div>
-        <div class="field-wrapper slide-element password-field">
-          <input id="loginPassword" type="password" required autocomplete="current-password">
-          <label for="loginPassword">Password</label>
-          <button class="password-toggle" type="button" aria-label="Show password" onclick="togglePassword('loginPassword', this)"><i class="fa-solid fa-eye-slash"></i></button>
-        </div>
-        <div class="slide-element" style="margin-top:22px">
-          <button class="submit-button" type="submit">Login</button>
-        </div>
-      </form>
-      <p class="switch-link slide-element">New to ODRS? <a href="#" class="register-trigger">Create an account</a></p>
-      <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+      </div>
     </section>
 
-    <section class="credentials-panel signup">
-      <h2 class="slide-element">Create Account</h2>
-      <form id="signupForm">
-        <div class="field-wrapper slide-element">
-          <input id="signupUsername" type="text" required autocomplete="name">
-          <label for="signupUsername">Full name</label>
-          <i class="fa-solid fa-user"></i>
-        </div>
-        <div class="field-wrapper slide-element">
-          <input id="signupEmail" type="email" required autocomplete="email">
-          <label for="signupEmail">Email address</label>
-          <i class="fa-solid fa-envelope"></i>
-        </div>
-        <div class="field-wrapper slide-element password-field">
-          <input id="signupPassword" type="password" required minlength="6" autocomplete="new-password">
-          <label for="signupPassword">Password (minimum 6 characters)</label>
-          <button class="password-toggle" type="button" aria-label="Show password" onclick="togglePassword('signupPassword', this)"><i class="fa-solid fa-eye-slash"></i></button>
-        </div>
-        <div class="slide-element" style="margin-top:22px">
-          <button class="submit-button" type="submit">Create Account</button>
-        </div>
-      </form>
-      <p class="switch-link slide-element">Already registered? <a href="#" class="login-trigger">Login</a></p>
-    </section>
+    <section class="odrs-auth-card">
+      <div class="odrs-auth-card-inner" id="authCardInner">
+        <section class="credentials-panel signin">
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-subtitle">Login to continue to your ODRS account.</p>
+          <form id="loginForm">
+            <label class="auth-field-label" for="loginEmail">Email address</label>
+            <div class="auth-input-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input id="loginEmail" type="email" placeholder="Enter your email" required autocomplete="email">
+            </div>
+            <label class="auth-field-label" for="loginPassword">Password</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input id="loginPassword" type="password" placeholder="Enter your password" required autocomplete="current-password">
+              <button class="auth-eye" type="button" aria-label="Show password" onclick="togglePassword('loginPassword', this)"><i class="fa-solid fa-eye-slash"></i></button>
+            </div>
+            <div style="height:22px"></div>
+            <button class="auth-primary-button" type="submit">Login <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+          <p class="auth-switch-copy">Don't have an account? <a href="#" class="register-trigger">Sign up</a></p>
+        </section>
 
-    <section class="welcome-section signin">
-      <h2 class="slide-element">Welcome<br>Back!</h2>
-      <p class="slide-element">Sign in to continue to the ODRS service hub.</p>
+        <section class="credentials-panel signup">
+          <h2 class="auth-title">Create your account</h2>
+          <p class="auth-subtitle">Join ODRS TEAM. It only takes a moment.</p>
+          <form id="signupForm">
+            <label class="auth-field-label" for="signupUsername">Full name</label>
+            <div class="auth-input-wrap">
+              <i class="fa-regular fa-user"></i>
+              <input id="signupUsername" type="text" placeholder="Enter your full name" required autocomplete="name">
+            </div>
+            <label class="auth-field-label" for="signupEmail">Email address</label>
+            <div class="auth-input-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input id="signupEmail" type="email" placeholder="Enter your email" required autocomplete="email">
+            </div>
+            <label class="auth-field-label" for="signupPassword">Password</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input id="signupPassword" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password">
+              <button class="auth-eye" type="button" aria-label="Show password" onclick="togglePassword('signupPassword', this)"><i class="fa-solid fa-eye-slash"></i></button>
+            </div>
+            <div style="height:22px"></div>
+            <button class="auth-primary-button" type="submit">Create account <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+          <p class="auth-switch-copy">Already have an account? <a href="#" class="login-trigger">Login</a></p>
+        </section>
+      </div>
+      <p id="authMessage" class="auth-status" role="status" aria-live="polite"></p>
     </section>
-    <section class="welcome-section signup">
-      <h2 class="slide-element">Join<br>ODRS!</h2>
-      <p class="slide-element">Create your account and access the ODRS service hub.</p>
-    </section>
-  </div>
+  </main>
 
-  <div class="footer">
+  <footer class="footer">
     © 2026 ODRS TEAM. All rights reserved.
-    <p class="auth-back"><a href="/">← Back to ODRS website</a></p>
-  </div>
+    <p style="margin-top:10px"><a href="/">← Back to ODRS website</a></p>
+  </footer>
 
   <script src="style.js"></script>
   <script src="auth.js"></script>
   <script>
-    const wrapper = document.getElementById("authWrapper");
+    const card = document.getElementById("authCardInner");
     document.querySelector(".register-trigger")?.addEventListener("click", (event) => {
       event.preventDefault();
-      wrapper.classList.add("toggled");
+      card.classList.add("signup-mode");
     });
     document.querySelector(".login-trigger")?.addEventListener("click", (event) => {
       event.preventDefault();
-      wrapper.classList.remove("toggled");
+      card.classList.remove("signup-mode");
     });
     if (new URLSearchParams(location.search).get("mode") === "signup") {
-      wrapper.classList.add("toggled");
+      card.classList.add("signup-mode");
     }
   </script>
 </body>
