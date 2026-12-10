@@ -1690,3 +1690,53 @@ body {
   }
   .auth-mode-tab i { font-size: 16px; }
 }
+
+/* Fix auth switcher/header overlap: reserve a dedicated row for the tabs */
+.odrs-auth-card-inner {
+  position: relative;
+  height: 650px;
+  min-height: 650px;
+}
+.odrs-auth-card-inner > .auth-mode-switch {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  width: 100%;
+  height: 54px;
+  min-height: 54px;
+  margin: 0 0 22px;
+}
+.odrs-auth-card .odrs-auth-card-inner > .credentials-panel {
+  position: absolute;
+  inset: 76px 0 0;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  justify-content: flex-start;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.odrs-auth-card .odrs-auth-card-inner > .credentials-panel.signup {
+  display: none;
+}
+.odrs-auth-card .odrs-auth-card-inner.signup-mode > .credentials-panel.signin {
+  display: none;
+}
+.odrs-auth-card .odrs-auth-card-inner.signup-mode > .credentials-panel.signup {
+  display: flex;
+}
+@media (max-width: 520px) {
+  .odrs-auth-card-inner {
+    height: 650px;
+    min-height: 650px;
+  }
+  .odrs-auth-card-inner > .auth-mode-switch {
+    height: 50px;
+    min-height: 50px;
+    margin-bottom: 20px;
+  }
+  .odrs-auth-card .odrs-auth-card-inner > .credentials-panel {
+    inset: 70px 0 0;
+  }
+}
