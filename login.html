@@ -48,6 +48,11 @@
             <div style="height:22px"></div>
             <button class="auth-primary-button" type="submit">Login <i class="fa-solid fa-arrow-right"></i></button>
           </form>
+          <div class="auth-or"><span>OR</span></div>
+          <button class="auth-google-button" type="button" onclick="showGoogleSetupNotice()">
+            <span class="google-g" aria-hidden="true">G</span>
+            <span>Continue with Google</span>
+          </button>
           <p class="auth-switch-copy">Don't have an account? <a href="#" class="register-trigger">Sign up</a></p>
         </section>
 
@@ -74,7 +79,12 @@
             <div style="height:22px"></div>
             <button class="auth-primary-button" type="submit">Create account <i class="fa-solid fa-arrow-right"></i></button>
           </form>
-          <p class="auth-switch-copy">Already have an account? <a href="#" class="login-trigger">Login</a></p>
+          <div class="auth-or"><span>OR</span></div>
+          <button class="auth-google-button" type="button" onclick="showGoogleSetupNotice()">
+            <span class="google-g" aria-hidden="true">G</span>
+            <span>Continue with Google</span>
+          </button>
+          <p class="auth-switch-copy auth-register-google">Already have an account? <a href="#" class="login-trigger">Login</a></p>
         </section>
       </div>
       <p id="authMessage" class="auth-status" role="status" aria-live="polite"></p>
@@ -89,6 +99,14 @@
   <script src="style.js"></script>
   <script src="auth.js"></script>
   <script>
+    function showGoogleSetupNotice() {
+      const message = document.getElementById("authMessage");
+      message.textContent = "Google sign-in will be enabled in the next setup step.";
+      message.classList.add("visible");
+      message.classList.remove("error");
+      message.setAttribute("aria-live", "polite");
+    }
+
     const card = document.getElementById("authCardInner");
     document.querySelector(".register-trigger")?.addEventListener("click", (event) => {
       event.preventDefault();
