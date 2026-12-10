@@ -12,6 +12,38 @@
   const loginForm = document.getElementById("loginForm");
   const signupForm = document.getElementById("signupForm");
 
+  // Google OAuth is shared by the Login and Sign Up screens.
+  window.odrsGoogleSignIn = async (button) => {
+    if (!client) {
+      showMessage("Authentication is not configured. Please try again later.", true);
+      return;
+    }
+
+    if (button) button.disabled = true;
+    showMessage("Connecting to Google...");
+
+    try {
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin + "/home",
+          queryParams: {
+            access_type: "offline",
+            prompt: "select_account"
+          }
+        }
+      });
+
+      if (error) {
+        showMessage(error.message, true);
+        if (button) button.disabled = false;
+      }
+    } catch (error) {
+      showMessage(error.message || "Unable to start Google sign-in. Please try again.", true);
+      if (button) button.disabled = false;
+    }
+  };
+
   loginForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const button = loginForm.querySelector("button[type='submit']");
