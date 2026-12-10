@@ -1536,3 +1536,21 @@ body {
     font-size: 12px;
   }
 }
+
+/* Keep the Google button label visible on top of legacy auth styles */
+.auth-google-button > span {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #000000 !important;
+  position: relative;
+  z-index: 2;
+}
+.auth-google-button > .google-logo {
+  display: block;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  position: relative;
+  z-index: 2;
+}
