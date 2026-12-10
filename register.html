@@ -1,32 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Register</title>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0; url=/login?mode=signup">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an ODRS Account</title>
 </head>
 <body>
-
-<h2>Register</h2>
-
-<input type="text" id="regUsername" placeholder="Username"><br><br>
-<input type="email" id="regEmail" placeholder="Email"><br><br>
-<input type="password" id="regPassword" placeholder="Password"><br><br>
-
-<button onclick="register()">Register</button>
-
-<script>
-function register() {
-  let username = document.getElementById("regUsername").value;
-  let email = document.getElementById("regEmail").value;
-  let password = document.getElementById("regPassword").value;
-
-  localStorage.setItem("regUsername", username);
-  localStorage.setItem("regEmail", email);
-  localStorage.setItem("regPassword", password);
-
-  alert("Registered Successfully!");
-  window.location.href = "index.html";
-}
-</script>
-
+  <p>Redirecting to ODRS account registration... <a href="/login?mode=signup">Continue</a></p>
 </body>
 </html>
