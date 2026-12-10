@@ -59,7 +59,7 @@
             <button class="auth-primary-button" type="submit">Login <i class="fa-solid fa-arrow-right"></i></button>
           </form>
           <div class="auth-or"><span>OR</span></div>
-          <button class="auth-google-button" type="button" onclick="showGoogleSetupNotice()">
+          <button class="auth-google-button" type="button" onclick="odrsGoogleSignIn(this)">
             <svg class="google-logo" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false">
               <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4.1 6v5h6.6c3.9-3.6 6.1-8.8 6.1-14.7z"/>
               <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2C9.2 39.6 16 44 24 44z"/>
@@ -95,7 +95,7 @@
             <button class="auth-primary-button" type="submit">Create account <i class="fa-solid fa-arrow-right"></i></button>
           </form>
           <div class="auth-or"><span>OR</span></div>
-          <button class="auth-google-button" type="button" onclick="showGoogleSetupNotice()">
+          <button class="auth-google-button" type="button" onclick="odrsGoogleSignIn(this)">
             <svg class="google-logo" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" focusable="false">
               <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4.1 6v5h6.6c3.9-3.6 6.1-8.8 6.1-14.7z"/>
               <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.2C9.2 39.6 16 44 24 44z"/>
@@ -119,14 +119,6 @@
   <script src="style.js"></script>
   <script src="auth.js"></script>
   <script>
-    function showGoogleSetupNotice() {
-      const message = document.getElementById("authMessage");
-      message.textContent = "Google sign-in will be enabled in the next setup step.";
-      message.classList.add("visible");
-      message.classList.remove("error");
-      message.setAttribute("aria-live", "polite");
-    }
-
     const card = document.getElementById("authCardInner");
     const loginTab = document.getElementById("loginModeTab");
     const signupTab = document.getElementById("signupModeTab");
