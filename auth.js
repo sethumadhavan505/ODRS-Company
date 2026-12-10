@@ -8,6 +8,8 @@
     message.textContent = text;
     message.style.color = isError ? "#ff7777" : "#72e6a1";
     message.hidden = false;
+    message.classList.add("visible");
+    message.classList.toggle("error", isError);
   }
 
   function setButtonBusy(button, busy) {
@@ -64,7 +66,15 @@
 
       window.location.replace("/home");
     } catch (error) {
-      showMessage(error.message || "Unable to log in. Please try again.", true);
+      const friendly = {
+        "auth/invalid-credential": "Incorrect email or password. Please check your details.",
+        "auth/user-not-found": "No account was found with this email address.",
+        "auth/wrong-password": "Incorrect password. Please try again.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/too-many-requests": "Too many attempts. Please wait and try again.",
+        "auth/network-request-failed": "Network error. Check your internet connection and try again."
+      };
+      showMessage(friendly[error.code] || error.message || "Unable to log in. Please try again.", true);
       setButtonBusy(button, false);
     }
   });
@@ -96,7 +106,13 @@
       signupForm.reset();
       setButtonBusy(button, false);
     } catch (error) {
-      showMessage(error.message || "Unable to create your account. Please try again.", true);
+      const friendly = {
+        "auth/email-already-in-use": "An account already exists with this email. Please log in instead.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Choose a stronger password with at least 6 characters.",
+        "auth/network-request-failed": "Network error. Check your internet connection and try again."
+      };
+      showMessage(friendly[error.code] || error.message || "Unable to create your account. Please try again.", true);
       setButtonBusy(button, false);
     }
   });
