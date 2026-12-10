@@ -1756,3 +1756,18 @@ body {
   min-height: 0;
   overflow: visible;
 }
+
+
+/* Prevent the outer card from stretching and leaving a blank area in Sign Up mode.
+   Login mode retains its existing full-height layout. */
+@media (min-width: 761px) {
+  .odrs-auth-card:has(.odrs-auth-card-inner.signup-mode) {
+    align-self: start;
+    height: auto;
+    min-height: 0;
+  }
+  .odrs-auth-card:has(.odrs-auth-card-inner.signup-mode) .odrs-auth-card-inner {
+    height: auto;
+    min-height: 0;
+  }
+}
