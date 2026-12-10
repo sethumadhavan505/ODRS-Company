@@ -1399,7 +1399,15 @@ body {
     margin: 0;
     padding: 0;
     text-align: center;
-    pointer-events: none;
+    pointer-events: auto;
+    z-index: 20;
+  }
+
+  body > .footer a {
+    position: relative;
+    z-index: 21;
+    pointer-events: auto;
+    cursor: pointer;
   }
 }
 
