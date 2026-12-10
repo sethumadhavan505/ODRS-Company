@@ -1535,16 +1535,3 @@ body {
     font-size: 12px;
   }
 }
-
-/* Google mark: white circular badge, without changing auth button dimensions */
-.auth-google-button .google-logo {
-  display: block;
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  box-sizing: border-box;
-  padding: 7px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 9px rgba(0, 0, 0, .18);
-}
