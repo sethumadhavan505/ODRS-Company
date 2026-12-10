@@ -1554,3 +1554,85 @@ body {
   position: relative;
   z-index: 2;
 }
+ 
+/* Animated Login / Sign Up switcher on the ODRS auth card */
+.odrs-auth-card-inner {
+  min-height: 0;
+}
+.auth-mode-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 66px;
+  padding: 4px;
+  margin: 0 0 30px;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 22px;
+  background: rgba(255,255,255,.13);
+  box-shadow: inset 0 1px 5px rgba(255,255,255,.12);
+  overflow: hidden;
+}
+.auth-mode-switch::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border: 1px solid rgba(115,95,255,.95);
+  border-radius: 18px;
+  background: #071b48;
+  box-shadow: 0 0 0 2px rgba(0,212,255,.35), 0 0 18px rgba(160,70,255,.7);
+  transform: translateX(0);
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), background .3s ease;
+}
+.odrs-auth-card-inner.signup-mode .auth-mode-switch::before {
+  transform: translateX(100%);
+}
+.auth-mode-tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 17px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: color .25s ease, transform .25s ease;
+}
+.auth-mode-tab i { font-size: 20px; }
+.auth-mode-tab:not(.active) { color: rgba(255,255,255,.96); }
+.auth-mode-tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+.odrs-auth-card-inner .credentials-panel {
+  animation: authPanelEnter .48s cubic-bezier(.2,.75,.25,1) both;
+}
+.odrs-auth-card-inner.signup-mode .credentials-panel.signup {
+  animation-name: authPanelEnterSignup;
+}
+@keyframes authPanelEnter {
+  from { opacity: 0; transform: translateX(-22px); filter: blur(3px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+@keyframes authPanelEnterSignup {
+  from { opacity: 0; transform: translateX(22px); filter: blur(3px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+@media (max-width: 520px) {
+  .auth-mode-switch { min-height: 60px; margin-bottom: 24px; }
+  .auth-mode-tab { min-height: 50px; font-size: 15px; }
+  .auth-mode-tab i { font-size: 17px; }
+}
