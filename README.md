@@ -43,6 +43,12 @@ https://odrs-company-io.vercel.app/
 - Practice Sessions
 - Performance Improvement Support
 
+### 🐙 GitHub Open Source Contribution
+- Guidance for contributing to open-source repositories
+- Support with understanding issues and repository workflows
+- Assistance preparing changes and pull requests
+- **Price:** ₹300 per one contribution
+
 ---
 
 ## 🌟 Why Choose ODRS?
