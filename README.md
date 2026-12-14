@@ -49,6 +49,11 @@ https://odrs-company-io.vercel.app/
 - Assistance preparing changes and pull requests
 - **Price:** ₹300 per one contribution
 
+### 📄 IEEE Research Paper
+- Research paper preparation support
+- IEEE-style paper structure and formatting
+- **Price:** ₹5,000
+
 ---
 
 ## 🌟 Why Choose ODRS?
