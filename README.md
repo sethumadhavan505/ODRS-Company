@@ -16,6 +16,11 @@ https://odrs-company-io.vercel.app/
 - Custom Program Solutions
 - One-Day Completion Support
 
+### 🏆 SkillRack 50 Bronze
+- SkillRack 50 Bronze achievement service
+- **Price:** ₹200
+- **Delivery:** *Delivered in a single day*
+
 ### 📚 Manual Writing
 - Record Manuals
 - Lab Manuals
