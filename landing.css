@@ -1414,3 +1414,27 @@ body.dark .why-copy h2 em {
         max-height: 60vh;
     }
 }
+
+/* =========================
+   CLIENT-SIDE PAGE TRANSITIONS
+   ========================= */
+main.page-transition {
+  animation: odrsPageTransition 300ms ease both;
+}
+
+@keyframes odrsPageTransition {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.page-transition {
+    animation: none;
+  }
+}
